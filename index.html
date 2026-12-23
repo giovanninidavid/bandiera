@@ -203,7 +203,7 @@ function step(dt,inp){S.age=(S.age||0)+dt;S.ev=S.ev.filter(e=>S.age-e[6]<.4);
   S.Tr=S.Tr.filter(t=>{const p=S.P.find(q=>q.tm!==t.tm&&q.down<=0&&q.inv<=0&&Math.hypot(q.x-t.x,q.y-t.y)<.42);if(!p)return true;dropFlag(p);p.stuck=2;p.vx=p.vy=0;p.x=t.x;p.y=t.y;p.tp++;ev('trap',t.x,t.y);return false});
   /* oggetti */
   if((S.it-=dt)<=0&&S.I.length<4){S.it=6;for(let n=0;n<40;n++){const x=(4+rnd(W-8)|0)+.5,y=(1+rnd(H-2)|0)+.5;if(!S.m[key(x,y)]&&!S.I.some(i=>Math.hypot(i.x-x,i.y-y)<3)){S.I.push({x,y,k:rnd(PK.length)|0});break}}}
-  S.I=S.I.filter(i=>{const p=S.P.find(q=>q.down<=0&&Math.hypot(q.x-i.x,q.y-i.y)<.6);if(!p)return true;const k=PK[i.k];p[k]=k==='turbo'?7:k==='triple'?10:1;ev('item',i.x,i.y,p.id,i.k);return false});
+  S.I=S.I.filter(i=>{const p=S.P.find(q=>q.down<=0&&Math.hypot(q.x-i.x,q.y-i.y)<.6);if(!p)return true;const k=i.k?PK[i.k]:'sh';p[k]=k==='turbo'?7:k==='triple'?10:1;ev('item',i.x,i.y,p.id,i.k);return false});
   /* bandiere */
   for(let t=0;t<2;t++){const f=S.F[t];
     if(f.by>=0){const p=S.P.find(q=>q.id===f.by);if(!p||p.down>0){f.by=-1;f.home=0;f.t=15;continue}f.x=p.x;f.y=p.y;
